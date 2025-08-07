@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROMOÇÕES ATIVAS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&display=swap');
+        :root
+        {
+         --cor-primaria: #3498db;
+         --cor-secundaria: ;
+         --cor-fundo: #f0f6fa;
+         --cor-branco: #ffffff;
+         --cor-texto: #333;
+          font-family: 'Cabin', sans-serif;
+        }
+        body
+        {
+          background-color: var(--cor-fundo);
+          color: var(--cor-texto);
+        }
+        .container{
+            max-width: 1640px;
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 auto;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .card
+        {
+            height: 380px;
+            width: 280px;
+            border: none;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+            font-family: sans-serif;
+            background-color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding-bottom: 10px;
+        }
+        .card .preço,
+        .card .preço-original,
+        .card .timer
+           {
+             margin: 0.4rem 0;
+        }
+        h1
+        {
+          background-color: var(--cor-primaria);
+          color: var(--cor-branco);
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          padding: 1rem;
+        }
+        .preço-original
+        {
+          text-decoration: line-through;
+          color: gray;
+          font-size: 14px;
+          text-align: center;
+        }
+
+        .preço 
+        {
+         font-size: 18px;
+         color: red;
+         font-weight: bold;
+         text-align: center;
+       }
+       .topo-card{
+        align-items: center;
+        text-transform: uppercase;
+        background-color: #000;
+        margin: 0;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        padding: 0 6px;
+        font-size: 12px;
+        font-weight: bold;
+        border-radius: 0;
+       }
+       .desconto{
+        margin: 0 auto;
+        display: block;
+        width: 90%;
+        font-weight: bold;
+
+       }
+       .produtos-img{
+        height: 200px;
+        overflow: hidden;
+        display: flex;
+       }
+
+       .produtos-img img{
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+       }
+
+       h2{
+        font-size: 16px;
+        text-align: center;
+        margin: 8px 0 4px 0;
+        padding: 0;
+        font-weight: 600;
+       }
+       
+       .info-produto{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        padding: 8px;
+        flex-grow: 1;
+        justify-content: space-evenly;
+       }
+       .carrinho-fixo {
+        position: fixed;
+        left: 20px;
+        bottom: 20px;
+        width: 250px;
+        background-color: white;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        padding: 15px;
+        border-radius: 8px;
+      }
+       
+    </style>       
+
+</head>
+<body>
+    <header>
+        <h1>Promoções Relâmpago!</h1>
+    </header>
+
+    <!-- Aqui os produtos vão aparecer -->
+    <div class="container" id="lista-produtos"></div>
+
+    <div class="carrinho-fixo">
+        <h3>Carrinho 🛒</h3>
+        <p id="total-itens">Itens: 0</p>
+        <p id="total-preco">Total: R$0,00</p>
+        <button id="limpar-carrinho" class="btn btn-danger">Limpar Carrinho</button>
+        <p id="mensagem-feedback" style="color: green; font-weight: bold;"></p>
+    </div>
+</body>
+
+
+
+
+
+<script>
+    
+    //LISTA
+    
+    const produtos = [
+        {nome: 'Camisa Social', precoOriginal: 120.00, precoPromocional: 79.90, desconto: "36%", tempo: 300, imagem: 'camisa-social-elastano-marinho-still.png'},
+        {nome: 'Headset Gamer Havit Fuxi-H3 Quad-Mode', precoOriginal: 250.00, precoPromocional: 149.90, desconto: "40%", tempo: 350, imagem:'fone.png'},
+        {nome: 'Notebook Gamer Acer Nitro V15', precoOriginal: 5000.00, precoPromocional: 3999.90, desconto:"20%", tempo: 400, imagem:'notebook.png'},
+        {nome: 'Iphone 13', precoOriginal: 3500.00, precoPromocional: 2999.90, desconto: "14%", tempo: 450, imagem:'iphone.png'},
+        {nome: 'Mouse Gamer Sem Fio Logitech G305', precoOriginal: 460.00, precoPromocional: 249.00, desconto: "45%", tempo: 450, imagem:'mouse.png'},
+        {nome: 'Cadeira Gamer Silla Pichau Omega S Gamer', precoOriginal: 499.00, precoPromocional: 399.00, desconto: "20%", tempo: 350, imagem:'cadeira gamer.png'},
+        {nome: 'Ps5', precoOriginal: 5000.00, precoPromocional: 4799.00, desconto: "20%", tempo: 500, imagem:'ps5.png'},
+        {nome: 'Constrole PS4', precoOriginal: 350.00, precoPromocional: 299.00, desconto: "15%", tempo: 320, imagem:'controleps4.png'},
+        {nome: 'Teclado', precoOriginal: 320.00, precoPromocional: 160.00, desconto: "40%", tempo: 320, imagem:'teclado.png'},
+        {nome: 'Ventilador', precoOriginal: 169.00, precoPromocional: 144.00, desconto: "5%", tempo: 200, imagem:'ventilador.png'},
+        
+        
+    ];
+    
+
+
+    function mostrarProdutos(){
+        const container = document.getElementById('lista-produtos');
+        produtos.forEach((produto, index) => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <div class="topo-card">
+                <span class="desconto">${produto.desconto} OFF</span>
+                <span class="timer" data-tempo="${produto.tempo}" id="timer-${index}"></span>
+                </div>
+                
+                <div class="produtos-img">
+                    <img src="${produto.imagem}" alt="${produto.nome}"/>
+                </div>
+                
+                <div class="info-produto">
+                    <h2>${produto.nome}</h2>
+                    <p class="preço-original">R$${produto.precoOriginal.toFixed(2).replace('.', ',')}</p>
+                    <p class="preço" data-preco="${produto.precoPromocional}">R$${produto.precoPromocional.toFixed(2).replace('.', ',')}</p>
+                    <button class="btn btn-success adicionar">Adicionar ao Carrinho</button>
+                </div>
+            `;
+
+            container.appendChild(card);
+        });
+
+        iniciarTimers();
+        configurarCarrinho();
+
+
+    //TIMER
+
+    function iniciarTimers() {
+    const timers = document.querySelectorAll('.timer');
+    timers.forEach(timer => {
+        let seconds = parseInt(timer.dataset.tempo);
+        const interval = setInterval(() => {
+            if (seconds <= 0) {
+                clearInterval(interval);
+                timer.textContent = "PROMOÇÃO ENCERRADA!";
+            } else {
+                timer.textContent = formaTime(seconds);
+                seconds--;
+            }
+        }, 1000);
+    });
+    }
+}
+
+    function formaTime(seconds) {
+    const h = Math.floor(seconds / 3600).toString().padStart(2, '0');
+    const m = Math.floor((seconds % 3600) / 60).toString().padStart(2, '0');
+    const s = (seconds % 60).toString().padStart(2, '0');
+    return `${h}:${m}:${s}`;
+    }
+
+
+    // CARRINHO
+    
+    let totalItens = 0;
+let totalPreco = 0;
+
+function configurarCarrinho() {
+    const botoesAdicionar = document.querySelectorAll('.adicionar');
+    const totalItensEl = document.getElementById('total-itens');
+    const totalPrecoEl = document.getElementById('total-preco');
+    const mensagemFeedback = document.getElementById('mensagem-feedback');
+
+    botoesAdicionar.forEach(botao => {
+        botao.addEventListener('click', () => {
+            const precoElemento = botao.parentElement.querySelector('.preço');
+            const preco = parseFloat(precoElemento.getAttribute('data-preco'));
+
+            totalItens++;
+            totalPreco += preco;
+
+            totalItensEl.textContent = `Itens: ${totalItens}`;
+            totalPrecoEl.textContent = `Total: R$${totalPreco.toFixed(2).replace('.', ',')}`;
+        });
+    });
+
+    const botaoLimpar = document.getElementById('limpar-carrinho');
+    botaoLimpar.addEventListener('click', () => {
+        totalItens = 0;
+        totalPreco = 0;
+
+        totalItensEl.textContent = `Itens: ${totalItens}`;
+        totalPrecoEl.textContent = `Total: R$0,00`;
+
+        mensagemFeedback.textContent = 'Carrinho esvaziado com sucesso!';
+        setTimeout(() => {
+            mensagemFeedback.textContent = '';
+        }, 3000);
+});
+}
+
+mostrarProdutos();
+</script>
+</html>

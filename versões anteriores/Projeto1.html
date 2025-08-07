@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROMOÇÕES ATIVAS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&display=swap');
+        :root
+        {
+         --cor-primaria: #3498db;
+         --cor-secundaria: ;
+         --cor-fundo: #f0f6fa;
+         --cor-branco: #ffffff;
+         --cor-texto: #333;
+          font-family: 'Cabin', sans-serif;
+        }
+        body
+        {
+          background-color: var(--cor-fundo);
+          color: var(--cor-texto);
+        }
+        .container{
+            max-width: 1200px;
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 auto;
+            justify-content: center;
+            gap: 20px;
+        }
+        .card
+        {
+            width: 300px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            background-color: white;
+        }
+        .card .preço,
+        .card .preço-original,
+        .card .timer
+           {
+             margin: 0.4rem 0;
+        }
+        h1
+        {
+          background-color: var(--cor-primaria);
+          color: var(--cor-branco);
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          padding: 1rem;
+        }
+        .preço-original
+        {
+             text-decoration: line-through;
+            color: gray;
+        }
+
+        .preço 
+        {
+         font-size: 1.5rem;
+         color: red;
+         font-weight: bold;
+       }
+        
+    </style>       
+
+</head>
+<body>
+    <header>
+        <h1>Promoções Relâmpago!</h1>
+    </header>
+    <div class="container">
+        <div class="card">
+            <h2>Camisa Social</h2>
+            <p class="preço-original">R$120,00</p>
+            <p class="preço" data-preco="79.90">R$79,90</p>
+            <p class="timer" data-tempo="300">00:05:00</p>
+             <button class="btn btn-success adicionar">Adicionar ao Carrinho</button>
+        </div>
+
+        <div class="card">
+            <h2>Fone de ouvido</h2>
+            <p class="preço-original">R$250,00</p>
+            <p class="preço"data-preco="149.90">R$149,90</p>
+            <p class="timer" data-tempo="180">00:04:00</p>
+             <button class="btn btn-success adicionar">Adicionar ao Carrinho</button>
+        </div>
+
+        <div class="card">
+            <h2>Notebook</h2>
+            <p class="preço-original">R$5000,00</p>
+            <p class="preço"data-preco="3999.90">R$3999,90</p>
+            <p class="timer" data-tempo="600">00:07:00</p>
+             <button class="btn btn-success adicionar">Adicionar ao Carrinho</button>
+        </div>
+        <div class="container mt-4">
+    <h3>Carrinho 🛒</h3>
+    <p id="total-itens">Itens: 0</p>
+    <p id="total-preco">Total: R$0,00</p>
+     <button id="limpar-carrinho" class="btn btn-danger">Limpar Carrinho</button>
+     <p id="mensagem-feedback" style="color: green; font-weight: bold;"></p>
+</div>
+    </div>
+</body>
+
+
+
+<script>
+    
+    //TIMER
+
+    
+    const timers = document.querySelectorAll('.timer');
+    
+    timers.forEach(timer=> {
+        let seconds = parseInt(timer.dataset.tempo); //Reconhece o tempo colocado na div
+
+        const interval = setInterval(() => {
+
+            if(seconds <=0 ) {
+                clearInterval(interval);
+                timer.textContent = "PROMOÇÃO ENCERRADA!"; //Qunado o tempo acabar, a mensagem é exibida
+            } else {
+                timer.textContent = formaTime(seconds); 
+                seconds--;
+            }
+        }, 1000);
+    })
+
+    function formaTime(seconds) {
+        const h = Math.floor(seconds / 3600).toString().padStart(2, '0');
+        const m = Math.floor((seconds % 3600) / 60).toString().padStart(2, '0');
+        const s = (seconds % 60).toString().padStart(2, '0');
+        return `${h}:${m}:${s}`;
+
+    }
+
+
+    // CARRINHO
+    
+    let totalItens = 0;
+    let totalPreco = 0;
+
+    const botoesAdicionar = document.querySelectorAll('.adicionar');
+    const totalItensEl = document.getElementById('total-itens');
+    const totalPrecoEl = document.getElementById('total-preco');
+
+    botoesAdicionar.forEach(botao => {
+        botao.addEventListener('click', () => {
+            const precoElemento = botao.parentElement.querySelector('.preço');
+            const preco = parseFloat(precoElemento.getAttribute('data-preco'));
+
+            totalItens++;
+            totalPreco += preco;
+
+            totalItensEl.textContent = `Itens: ${totalItens}`;
+            totalPrecoEl.textContent = `Total: R$${totalPreco.toFixed(2).replace('.', ',')}`;
+        });
+    });
+    const botaoLimpar = document.getElementById('limpar-carrinho');
+
+botaoLimpar.addEventListener('click', () => {
+    totalItens = 0;
+    totalPreco = 0;
+
+    totalItensEl.textContent = `Itens: ${totalItens}`;
+    totalPrecoEl.textContent = `Total: R$0,00`;
+});
+</script>
+</html>

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PROMOÇÕES ATIVAS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&display=swap');
+        :root {
+            --cor-primaria: #3498db;
+            --cor-fundo: #f0f6fa;
+            --cor-branco: #ffffff;
+            --cor-texto: #333;
+            font-family: 'Cabin', sans-serif;
+        }
+        body {
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+        }
+        .container {
+            max-width: 1640px;
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 auto;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .card {
+            height: 380px;
+            width: 280px;
+            border: none;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+            font-family: sans-serif;
+            background-color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding-bottom: 10px;
+        }
+        .card .preço,
+        .card .preço-original,
+        .card .timer {
+            margin: 0.4rem 0;
+        }
+        h1 {
+            background-color: var(--cor-primaria);
+            color: var(--cor-branco);
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem;
+        }
+        .preço-original {
+            text-decoration: line-through;
+            color: gray;
+            font-size: 14px;
+            text-align: center;
+        }
+        .preço {
+            font-size: 18px;
+            color: red;
+            font-weight: bold;
+            text-align: center;
+        }
+        .topo-card {
+            align-items: center;
+            text-transform: uppercase;
+            background-color: #000;
+            margin: 0;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 6px;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 0;
+        }
+        .desconto {
+            margin: 0 auto;
+            display: block;
+            width: 90%;
+            font-weight: bold;
+        }
+        .produtos-img {
+            height: 200px;
+            overflow: hidden;
+            display: flex;
+        }
+        .produtos-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        h2 {
+            font-size: 16px;
+            text-align: center;
+            margin: 8px 0 4px 0;
+            padding: 0;
+            font-weight: 600;
+        }
+        .info-produto {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 8px;
+            flex-grow: 1;
+            justify-content: space-evenly;
+        }
+        .carrinho-fixo {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            width: 250px;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .carrinho-wrapper {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            z-index: 1000;
+        }
+        #icone-carrinho {
+            font-size: 24px;
+            padding: 8px 12px;
+        }
+        .menu-carrinho {
+            display: none; /* começa invisível */
+            position: absolute;
+            top: 45px;
+            right: 0;
+            width: 220px;
+            background-color: white;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .menu-carrinho p {
+            margin: 6px 0;
+            font-size: 14px;
+        }
+        #mensagem-feedback {
+            color: green;
+            font-size: 12px;
+            margin-top: 6px;
+            font-weight: bold;
+        }
+
+        .carrossel-linha {
+            position: relative;
+            margin: 20px auto;
+            max-width: 1640px;
+            overflow: hidden;
+        }
+        .carrossel-conteudo {
+            display: flex;
+            overflow-x: auto;  
+            scroll-behavior: smooth;
+            gap: 20px;
+            padding: 20px 40px;
+        }
+        .carrossel-conteudo::-webkit-scrollbar {
+            display: none;
+        }
+
+
+        .seta {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #fff;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            text-align: center;
+            line-height: 32px;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 10;
+            box-shadow: 0 0 6px rgba(0,0,0,0.2);
+        }
+
+        .card {
+            flex: 0 0 280px;
+            scroll-snap-align: start;
+        }
+
+        .carrossel-container {
+            position: relative;
+            overflow: hidden; 
+            margin-bottom: 2rem;
+            padding: 0 30px; 
+        }
+
+
+
+        .seta.esquerda { left: 10px; }
+        .seta.direita { right: 10px; }
+
+        
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Promoções Relâmpago!</h1>
+
+        <div class="carrinho-wrapper">
+            <button id="icone-carrinho" class="btn btn-light position-relative"> 🛒
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="badge-itens">0</span>
+            </button>
+
+            <div class="menu-carrinho" id="menu-carrinho">
+                <p id="total-itens">Itens: 0</p>
+                <p id="total-preco">Total: R$0,00</p>
+                <button id="limpar-carrinho" class="btn btn-danger btn-sm">Limpar Carrinho</button>
+                <p id="mensagem-feedback"></p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Aqui os produtos vão aparecer -->
+    <div id="carrosseis-por-categoria"></div>
+
+</body>
+
+<script>
+   // LISTA DE PRODUTOS
+    const produtos = [
+        //Eletrônicos
+         {nome: 'Headset Gamer Havit Fuxi-H3 Quad-Mode', categoria: 'Eletrônicos', precoOriginal: 250.00, precoPromocional: 149.90, desconto: "40%", tempo: 350, imagem:'fone.png'},
+         {nome: 'Notebook Gamer Acer Nitro V15', categoria: 'Eletrônicos', precoOriginal: 5000.00, precoPromocional: 3999.90, desconto:"20%", tempo: 400, imagem:'notebook.png'},
+         {nome: 'Iphone 13', categoria: 'Eletrônicos', precoOriginal: 3500.00, precoPromocional: 2999.90, desconto: "14%", tempo: 450, imagem:'iphone.png'},
+         {nome: 'Mouse Gamer Sem Fio Logitech G305', categoria: 'Eletrônicos', precoOriginal: 460.00, precoPromocional: 249.00, desconto: "45%", tempo: 450, imagem:'mouse.png'},
+         {nome: 'Ps5', categoria: 'Eletrônicos', precoOriginal: 5000.00, precoPromocional: 4799.00, desconto: "20%", tempo: 500, imagem:'ps5.png'},
+         {nome: 'Constrole PS4', categoria: 'Eletrônicos', precoOriginal: 350.00, precoPromocional: 299.00, desconto: "15%", tempo: 320, imagem:'controleps4.png'},
+         {nome: 'Teclado', categoria: 'Eletrônicos', precoOriginal: 320.00, precoPromocional: 160.00, desconto: "40%", tempo: 320, imagem:'teclado.png'},
+         {nome: 'Caixa de Som Bluetooth JBL GO 3', categoria: 'Eletrônicos', precoOriginal: 350.00, precoPromocional: 249.90, desconto: "29%", tempo: 300, imagem: 'caixajbl.png' },
+         {nome: 'Smartwatch Amazfit Bip U Pro', categoria: 'Eletrônicos', precoOriginal: 450.00, precoPromocional: 319.90, desconto: "29%", tempo: 400, imagem: 'smartwatch.png'},
+         {nome: 'Tablet Samsung Galaxy Tab A8', categoria: 'Eletrônicos', precoOriginal: 1200.00, precoPromocional: 999.90, desconto: "17%", tempo: 450, imagem: 'tablet.png'},
+
+
+        //Móveis
+         {nome: 'Cadeira Gamer Silla Pichau Omega S Gamer', categoria: 'Móveis', precoOriginal: 499.00, precoPromocional: 399.00, desconto: "20%", tempo: 400, imagem: 'cadeira gamer.png'},
+        
+         //Roupas
+         {nome: 'Camisa Social', categoria: 'Roupas', precoOriginal: 120.00, precoPromocional: 79.90, desconto: "36%", tempo: 300, imagem: 'camisa-social-elastano-marinho-still.png'},
+         {nome: 'Jaqueta de Couro Sintético', categoria: 'Roupas', precoOriginal: 300.00, precoPromocional: 219.90, desconto: "27%", tempo: 360, imagem: 'jaqueta-couro.png'},
+         {nome: 'Drifit Shirt: Volleyball Spiker', categoria: 'Roupas', precoOriginal: 399.00, precoPromocional: 275.00, desconto: "31%", tempo: 370, imagem:'shirt.png'},
+         {nome: 'Vestido Casual Floral', categoria: 'Roupas', precoOriginal: 180.00, precoPromocional: 129.90, desconto: "28%", tempo: 420, imagem: 'vestido-floral.png'},
+         {nome: 'Blusa de Frio com Capuz', categoria: 'Roupas', precoOriginal: 150.00, precoPromocional: 99.90, desconto: "33%", tempo: 350, imagem: 'blusa-frio.png'},
+         {nome: 'Shorts Jeans Rasgado', categoria: 'Roupas', precoOriginal: 90.00, precoPromocional: 59.90, desconto: "33%", tempo: 300, imagem: 'shorts-jeans.png'},
+         {nome: 'Camisa Polo Masculina', categoria: 'Roupas', precoOriginal: 110.00, precoPromocional: 74.90, desconto: "32%", tempo: 360, imagem: 'camisa-polo.png'},
+         {nome: 'Camiseta Básica Algodão', categoria: 'Roupas', precoOriginal: 50.00, precoPromocional: 29.90, desconto: "40%", tempo: 300, imagem: 'camisa-basica.png'},
+         {nome: 'Saia Midi Plissada', categoria: 'Roupas', precoOriginal: 140.00, precoPromocional: 99.90, desconto: "29%", tempo: 400, imagem: 'saia-midi.png'},
+         {nome: 'Calça Jeans Skinny', categoria: 'Roupas', precoOriginal: 120.00, precoPromocional: 89.90, desconto: "25%", tempo: 400, imagem: 'calca-skinny.png'},
+         
+         
+         //Eletrodoméstico
+         {nome: 'Geladeira Electrolux 3 portas', categoria: 'Eletrodomésticos', precoOriginal: 7399.00, precoPromocional: 5799.00, desconto: "21%", tempo: 370, imagem:'geladeira.png'},
+         {nome: 'Ventilador', categoria: 'Eletrodomésticos', precoOriginal: 169.00, precoPromocional: 144.00, desconto: "5%", tempo: 200, imagem:'ventilador.png'},
+         {nome: 'Microondas Electrolux', categoria: 'Eletrodomésticos', precoOriginal: 873.00, precoPromocional: 829.35, desconto: "5%", tempo: 210, imagem:'microondas.png'},
+         {nome: 'Máquina lava e seca', categoria: 'Eletrodomésticos', precoOriginal: 4499.00, precoPromocional: 2749.00, desconto: "38%", tempo: 420, imagem:'maquina.png'},
+         {nome: 'Roupeiro', categoria: 'Eletrodomésticos', precoOriginal: 2199.00, precoPromocional: 1749.00, desconto: "20%", tempo: 300, imagem:'roupeiro.png'},
+         {nome: 'Cômoda de 8 gavetas ', categoria: 'Eletrodomésticos', precoOriginal: 879.00, precoPromocional: 689.00, desconto: "22%", tempo: 450, imagem:'comoda.png'},
+         {nome: 'Fogão', categoria: 'Eletrodomésticos', precoOriginal: 1599.00, precoPromocional: 1249.00, desconto: "22%", tempo: 410, imagem:'fogao.png'},
+         {nome: 'Air Fryer', categoria: 'Eletrodomésticos', precoOriginal: 339.00, precoPromocional: 229.00, desconto: "32%", tempo: 340, imagem:'airfrye.png'},
+         {nome: 'Chaleira Elétrica', categoria: 'Eletrodomésticos', precoOriginal: 379.00, precoPromocional: 279.00, desconto: "27%", tempo: 340, imagem:'airfrye.png'},
+
+
+
+           
+           
+           
+        
+    ];
+
+   
+    function formaTime(seconds) {
+        const h = Math.floor(seconds / 3600).toString().padStart(2, '0');
+        const m = Math.floor((seconds % 3600) / 60).toString().padStart(2, '0');
+        const s = (seconds % 60).toString().padStart(2, '0');
+        return `${h}:${m}:${s}`;
+    }
+
+    
+    function iniciarTimers() {
+        const timers = document.querySelectorAll('.timer');
+        timers.forEach(timer => {
+            let seconds = parseInt(timer.dataset.tempo);
+            const interval = setInterval(() => {
+                if (seconds <= 0) {
+                    clearInterval(interval);
+                    timer.textContent = "PROMOÇÃO ENCERRADA!";
+                } else {
+                    timer.textContent = formaTime(seconds);
+                    seconds--;
+                }
+            }, 1000);
+        });
+    }
+
+ 
+    function montarCarrosseisPorCategoria(produtos) {
+  const container = document.getElementById('carrosseis-por-categoria');
+  container.innerHTML = ''; 
+
+  const categorias = {};
+  produtos.forEach(p => {
+    const cat = p.categoria || 'Sem Categoria';
+    categorias[cat] = categorias[cat] || [];
+    categorias[cat].push(p);
+  });
+
+  for (const categoria in categorias) {
+    const list = categorias[categoria];
+
+    const titulo = document.createElement('h2');
+    titulo.textContent = categoria;
+    titulo.style.textAlign = 'center';
+    titulo.style.marginTop = '2rem';
+    container.appendChild(titulo);
+
+    const linha = document.createElement('div');
+    linha.className = 'carrossel-linha';
+
+    const setaEsq = document.createElement('div');
+    setaEsq.className = 'seta esquerda';
+    setaEsq.innerHTML = '&#8249;';
+    const setaDir = document.createElement('div');
+    setaDir.className = 'seta direita';
+    setaDir.innerHTML = '&#8250;';
+
+    const conteudo = document.createElement('div');
+    conteudo.className = 'carrossel-conteudo';
+
+    list.forEach((produto, i) => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.style.margin = '0 10px';
+      card.innerHTML = `
+        <div class="topo-card">
+          <span class="desconto">${produto.desconto} OFF</span>
+          <span class="timer" data-tempo="${produto.tempo}" id="timer-${categoria}-${i}"></span>
+        </div>
+        <div class="produtos-img"><img src="${produto.imagem}" alt="${produto.nome}"/></div>
+        <div class="info-produto">
+          <h2>${produto.nome}</h2>
+          <p class="preço-original">R$${produto.precoOriginal.toFixed(2).replace('.', ',')}</p>
+          <p class="preço" data-preco="${produto.precoPromocional}">R$${produto.precoPromocional.toFixed(2).replace('.', ',')}</p>
+          <button class="btn btn-success adicionar">Adicionar ao Carrinho</button>
+        </div>`;
+      conteudo.appendChild(card);
+    });
+
+    // Eventos para as setas
+    setaEsq.addEventListener('click', () => {
+      const last = conteudo.lastElementChild;
+      conteudo.insertBefore(last, conteudo.firstChild);
+    });
+    setaDir.addEventListener('click', () => {
+      const first = conteudo.firstElementChild;
+      conteudo.appendChild(first);
+    });
+
+    linha.appendChild(setaEsq);
+    linha.appendChild(conteudo);
+    linha.appendChild(setaDir);
+    container.appendChild(linha);
+  }
+
+  iniciarTimers();
+  configurarCarrinho();
+}
+
+    let totalItens = 0;
+    let totalPreco = 0;
+
+    function configurarCarrinho() {
+        const botoesAdicionar = document.querySelectorAll('.adicionar');
+        const totalItensEl = document.getElementById('total-itens');
+        const totalPrecoEl = document.getElementById('total-preco');
+        const mensagemFeedback = document.getElementById('mensagem-feedback');
+        const badgeItens = document.getElementById('badge-itens');
+
+        botoesAdicionar.forEach(botao => {
+            botao.addEventListener('click', () => {
+                const precoElemento = botao.parentElement.querySelector('.preço');
+                const preco = parseFloat(precoElemento.getAttribute('data-preco'));
+
+                totalItens++;
+                totalPreco += preco;
+
+                totalItensEl.textContent = `Itens: ${totalItens}`;
+                totalPrecoEl.textContent = `Total: R$${totalPreco.toFixed(2).replace('.', ',')}`;
+                badgeItens.textContent = totalItens;
+            });
+        });
+
+        const botaoLimpar = document.getElementById('limpar-carrinho');
+        botaoLimpar.addEventListener('click', () => {
+            totalItens = 0;
+            totalPreco = 0;
+
+            totalItensEl.textContent = `Itens: ${totalItens}`;
+            totalPrecoEl.textContent = `Total: R$0,00`;
+            badgeItens.textContent = totalItens;
+
+            mensagemFeedback.textContent = 'Carrinho esvaziado com sucesso!';
+            setTimeout(() => {
+                mensagemFeedback.textContent = '';
+            }, 3000);
+        });
+    }
+
+    document.getElementById('icone-carrinho').addEventListener('click', () => {
+        const menu = document.getElementById('menu-carrinho');
+        menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+    });
+
+    // Inicialização: mostra os produtos agrupados por categoria
+    montarCarrosseisPorCategoria(produtos);
+
+
+    
+</script>
+</html>
