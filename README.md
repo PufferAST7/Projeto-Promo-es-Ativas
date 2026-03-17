@@ -8,89 +8,89 @@ O projeto foi desenvolvido com foco em experiência do usuário e interatividade
 
 🚀 Funcionalidades
 
-🛍️ Listagem dinâmica de produtos
-📂 Produtos organizados por categorias
-🔎 Sistema de busca em tempo real
-⏳ Timer de promoções (contagem regressiva)
-🛒 Carrinho de compras funcional
-➕ Adição de produtos com quantidade
-💰 Cálculo automático de total
-🧾 Geração de PDF com produtos
-🌙 Alternância de tema (claro/escuro)
-📱 Layout responsivo (mobile)
-🎯 Modal de visualização de produto
-🔁 Carrossel horizontal por categoria
-🔥 Carrossel automático de "Melhores Ofertas"
-💬 Botão direto para WhatsApp
+🛍️ Listagem dinâmica de produtos<br>
+📂 Produtos organizados por categorias<br>
+🔎 Sistema de busca em tempo real<br>
+⏳ Timer de promoções (contagem regressiva)<br>
+🛒 Carrinho de compras funcional<br>
+➕ Adição de produtos com quantidade<br>
+💰 Cálculo automático de total<br>
+🧾 Geração de PDF com produtos<br>
+🌙 Alternância de tema (claro/escuro)<br>
+📱 Layout responsivo (mobile)<br>
+🎯 Modal de visualização de produto<br>
+🔁 Carrossel horizontal por categoria<br>
+🔥 Carrossel automático de "Melhores Ofertas"<br>
+💬 Botão direto para WhatsApp<br>
 
 🧱 Tecnologias utilizadas
 
-HTML5
-CSS3
-JavaScript (Vanilla JS)
-Bootstrap 5
-Font Awesome
-html2pdf.js
-jsPDF
+HTML5<br>
+CSS3<br>
+JavaScript (Vanilla JS)<br>
+Bootstrap 5<br>
+Font Awesome<br>
+html2pdf.js<br>
+jsPDF<br>
 
-⚙️ Como funciona
+⚙️ Como funciona<br>
 
-O sistema utiliza uma lista de produtos em JavaScript, contendo:
+O sistema utiliza uma lista de produtos em JavaScript, contendo:<br>
 
-Nome
-Categoria
-Preço original
-Preço promocional
-Desconto
-Tempo da promoção
-Imagem
+Nome<br>
+Categoria<br>
+Preço original<br>
+Preço promocional<br>
+Desconto<br>
+Tempo da promoção<br>
+Imagem<br>
 
 Esses dados são usados para:
 
-Gerar os cards dinamicamente
-Criar os carrosséis por categoria
-Controlar o timer de cada produto
-Alimentar o carrinho
+Gerar os cards dinamicamente<br>
+Criar os carrosséis por categoria<br>
+Controlar o timer de cada produto<br>
+Alimentar o carrinho<br>
 
 🛒 Sistema de Carrinho
 
-Armazena produtos em um array
-Controla quantidade automaticamente
-Atualiza contador de itens
-Calcula valor total
-Permite limpar o carrinho
+Armazena produtos em um array<br>
+Controla quantidade automaticamente<br>
+Atualiza contador de itens<br>
+Calcula valor total<br>
+Permite limpar o carrinho<br>
 
 ⏳ Sistema de Timer
 
-Cada produto possui um tempo individual:
-Atualizado a cada segundo
-Exibido em formato HH:MM:SS
-Ao zerar → mostra "PROMOÇÃO ENCERRADA"
+Cada produto possui um tempo individual:<br>
+Atualizado a cada segundo<br>
+Exibido em formato HH:MM:SS<br>
+Ao zerar → mostra "PROMOÇÃO ENCERRADA"<br>
 
 🔎 Sistema de Busca
 
-Filtra produtos em tempo real
-Busca por nome
-Atualiza os carrosséis automaticamente
+Filtra produtos em tempo real<br>
+Busca por nome<br>
+Atualiza os carrosséis automaticamente<br>
 
 🧾 Exportação para PDF
 
-Remove elementos desnecessários (botões/timers)
-Organiza os produtos em grid
-Gera arquivo .pdf automaticamente
+Remove elementos desnecessários (botões/timers)<br>
+Organiza os produtos em grid<br>
+Gera arquivo .pdf automaticamente<br>
 
 🎨 Tema Escuro
 
-Alterna classes no body
-Modifica cores do layout dinamicamente
-Ícone muda automaticamente 🌙☀️
+Alterna classes no body<br>
+Modifica cores do layout dinamicamente<br>
+Ícone muda automaticamente 🌙☀️<br>
 
 Objetivo
 
 Praticar:
 
-Manipulação avançada do DOM
-Organização de código JavaScript
-Lógica de programação aplicada
-Criação de interfaces modernas
+Manipulação avançada do DOM<br>
+Organização de código JavaScript<br>
+Lógica de programação aplicada<br>
+Criação de interfaces modernas<br>
 Simulação de sistemas reais
